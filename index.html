@@ -611,7 +611,7 @@ window.agendaStickerFolders=(()=>{
   font-size:12px !important;
 }
 </style>
-</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar">Calendario mensual</button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner">Planificador semanal</button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary">Mi día</button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things">Mis cosas</button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Fuente" title="Fuente">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><details id="school-days-settings">
+</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar">Calendario mensual</button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner">Planificador semanal</button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary">Mi día</button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things">Mis cosas</button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Fuente" title="Fuente">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="agenda-alerts-toggle" type="button" aria-label="Avisos" title="Avisos" aria-haspopup="dialog" aria-controls="agenda-alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><details id="school-days-settings">
   <summary aria-label="Días lectivos y no lectivos" title="Días lectivos y no lectivos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 8h2m4 0h2"/></svg></summary>
   <form>
     <label>Fecha <input type="date" required></label>
@@ -4617,4 +4617,350 @@ document.addEventListener('click',event=>{
 #planner #app .planner-break-card .break-duration-control #break-minutes{width:5.25rem!important}
 #planner #app .planner-break-card .break-duration-control > .open-clock{width:auto!important;min-width:5.25rem;margin-inline:0!important;height:36px!important;min-height:36px!important}
 #planner #app .planner-break-card > .mint-action{margin-inline:0!important}
-}</style><style>#planner .calendar-event[role="button"]{cursor:pointer}#planner .calendar-event[role="button"]:focus-visible{outline:2px solid #86516b;outline-offset:-2px}</style></body></html>
+}</style><style>#planner .calendar-event[role="button"]{cursor:pointer}#planner .calendar-event[role="button"]:focus-visible{outline:2px solid #86516b;outline-offset:-2px}</style><style>
+#agenda-alerts-toggle,#agenda-alerts,#agenda-alert-popup{font-family:"Josefin Sans",sans-serif;color:#574740}
+#agenda-alerts-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:6px;border:1px solid #ad888b;border-radius:20px;background:#efdcdf;cursor:pointer;font-weight:700}
+#agenda-alerts-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+#agenda-alerts,#agenda-alert-popup{width:min(460px,calc(100% - 24px));max-height:85vh;padding:24px;border:1px solid #ad888b;border-radius:22px;background:#fcf5f4;box-shadow:0 14px 50px #57474040;overflow:auto}
+#agenda-alerts::backdrop,#agenda-alert-popup::backdrop{background:#57474066}
+#agenda-alerts h2,#agenda-alerts h3,#agenda-alert-popup h2{font-family:"Josefin Sans",sans-serif!important;font-weight:700;line-height:1.2;color:inherit}
+#agenda-alerts h2,#agenda-alert-popup h2{margin:0 0 18px;font-size:26px}
+#agenda-alerts h3{margin:0 0 8px;font-size:20px}
+#agenda-alerts form,#agenda-alerts label{display:grid;gap:8px}
+#agenda-alerts form{gap:13px}
+#agenda-alerts input,#agenda-alerts button,#agenda-alert-popup button{min-height:42px;padding:8px 12px;font:inherit;color:inherit;border:1px solid #ad888b;border-radius:10px;background:#fffafa}
+#agenda-alerts button,#agenda-alert-popup button{background:#efdcdf;cursor:pointer;font-weight:700}
+#agenda-alerts .alert-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+#agenda-alerts .alert-actions button{width:100%;margin:0;text-align:center;line-height:1.2}
+#agenda-alerts .alert-actions button[type="submit"]{background:#e9cace}
+#agenda-alerts #agenda-alert-close{background:#fffafa}
+#agenda-alert-status{margin:10px 0 0}
+#agenda-alert-status:empty{margin:0}
+#agenda-alerts .alert-pending{margin-top:20px;padding-top:16px;border-top:1px solid #dfc8cb}
+#agenda-alerts input,#agenda-alerts select{width:100%;min-width:0}
+#agenda-alerts .alert-sound-row{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+#agenda-alerts #agenda-alert-sound-toggle{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;background:#fffafa}
+#agenda-alerts #agenda-alert-sound-toggle[aria-pressed="true"]{background:#e9cace;border-color:#80535c}
+#agenda-alert-sound-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+#agenda-alert-sound-toggle[aria-pressed="true"] .bell-mute{display:none}
+#agenda-alert-sound-options:not([hidden]){display:flex;align-items:end;flex-wrap:wrap;gap:8px;flex:1}
+#agenda-alert-sound-options label{flex:1;min-width:130px}
+#agenda-alerts :is(input,select,button){box-sizing:border-box;min-height:44px}
+#agenda-alerts select{appearance:none;width:100%;height:44px;padding:0 34px 0 12px;font:inherit;color:inherit;border:1px solid #ad888b;border-radius:10px;background:linear-gradient(45deg,transparent 50%,#574740 50%) right 17px center/6px 6px no-repeat,linear-gradient(135deg,#574740 50%,transparent 50%) right 11px center/6px 6px no-repeat,#fffafa}
+#agenda-alerts :is(#agenda-alert-sound-toggle,#agenda-alert-preview){height:44px;margin:0}
+#agenda-alerts ul{margin:0;padding:0;list-style:none}
+#agenda-alerts li{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:8px 0}
+#agenda-alerts li+li{border-top:1px solid #dfc8cb}
+#agenda-alerts li span,#agenda-alert-popup p{white-space:pre-wrap;overflow-wrap:anywhere}
+#agenda-alerts time{display:block;margin-top:4px;font-size:.9em}
+#agenda-alert-popup p{font-size:22px}
+#agenda-alert-popup time{display:block;margin-bottom:16px}
+#agenda-alert-link:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:8px 12px;border:1px solid #ad888b;border-radius:10px;background:#efdcdf;color:inherit;font-weight:700}
+</style>
+<dialog id="agenda-alerts" aria-labelledby="agenda-alerts-title">
+  <h2 id="agenda-alerts-title">Avisos</h2><p>Mantén la agenda abierta para que pueda avisarte a la hora indicada.</p>
+  <form id="agenda-alert-form">
+    <label>Qué quieres recordar<input name="mensaje" required maxlength="200"></label>
+    <label for="agenda-alert-date">Día<input id="agenda-alert-date" name="dia" type="date" required></label>
+    <label for="agenda-alert-hour">Hora<input id="agenda-alert-hour" name="hora" type="time" required></label>
+    <label>Repetición<select name="repeticion"><option value="una">Una vez</option><option value="semanal">Cada semana</option></select></label>
+    <label>Enlace web (opcional)<input name="enlace" type="url" placeholder="https://…" maxlength="2048"></label>
+    <div class="alert-sound-row">
+      <button type="button" id="agenda-alert-sound-toggle" aria-label="Sonido del aviso" aria-pressed="false" aria-controls="agenda-alert-sound-options" title="Elegir sonido del aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><path class="bell-mute" d="m3 3 18 18"/></svg>
+      </button>
+      <div id="agenda-alert-sound-options" hidden>
+        <label>Sonido<select name="sonido"><option value="campana">Campanita</option><option value="suave">Toque suave</option><option value="triple">Toque triple</option><option value="cristal">Cristal</option><option value="marimba">Marimba</option><option value="ascendente">Melodía ascendente</option><option value="doble">Doble llamada</option><option value="gong">Gong suave</option></select></label>
+        <button type="button" id="agenda-alert-preview">Escuchar</button>
+      </div>
+    </div>
+    <div class="alert-actions"><button type="button" id="agenda-alert-close">Cerrar</button><button type="submit">Añadir aviso</button></div>
+  </form>
+  <p id="agenda-alert-status" role="status"></p>
+  <section class="alert-pending" aria-labelledby="agenda-alert-pending-title">
+    <h3 id="agenda-alert-pending-title">Avisos pendientes</h3>
+    <ul id="agenda-alert-list"></ul>
+  </section>
+</dialog>
+<dialog id="agenda-alert-popup" aria-labelledby="agenda-alert-popup-title" aria-describedby="agenda-alert-message">
+  <h2 id="agenda-alert-popup-title">Tu agenda te recuerda</h2>
+  <p id="agenda-alert-message"></p>
+  <time id="agenda-alert-time"></time>
+  <a id="agenda-alert-link" target="_blank" rel="noopener noreferrer" hidden>Abrir enlace</a>
+  <form method="dialog"><button>Entendido</button></form>
+</dialog>
+<script>
+(() => {
+  const key = 'agenda-alumnado-avisos-v1';
+  const byId = id => document.getElementById(id);
+  const editor = byId('agenda-alerts');
+  const popup = byId('agenda-alert-popup');
+  const form = byId('agenda-alert-form');
+  const list = byId('agenda-alert-list');
+  const status = byId('agenda-alert-status');
+  const format = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short' });
+  let current;
+  const sent = new Set();
+  let audio;
+  const sounds = {
+    campana: [[784, 0], [1047, 0.18]],
+    suave: [[523, 0], [659, 0.24]],
+    triple: [[880, 0], [880, 0.17], [1175, 0.34]],
+    cristal: [[1318, 0], [1568, 0.13], [2093, 0.26]],
+    marimba: [[392, 0, 'triangle'], [523, 0.12, 'triangle'], [659, 0.27, 'triangle']],
+    ascendente: [[523, 0], [659, 0.14], [784, 0.28], [1047, 0.42]],
+    doble: [[784, 0, 'triangle'], [659, 0.15, 'triangle'], [784, 0.42, 'triangle'], [659, 0.57, 'triangle']],
+    gong: [[196, 0, 'sine', 0.8], [293.7, 0.01, 'sine', 0.53]]
+  };
+  const soundToggle = byId('agenda-alert-sound-toggle');
+  const soundOptions = byId('agenda-alert-sound-options');
+  const soundSelect = form.elements.sonido;
+
+  function setSoundEnabled(enabled) {
+    soundToggle.setAttribute('aria-pressed', String(enabled));
+    soundOptions.hidden = !enabled;
+    soundSelect.disabled = !enabled;
+  }
+
+  setSoundEnabled(false);
+  soundToggle.onclick = () => {
+    const enable = soundOptions.hidden;
+    setSoundEnabled(enable);
+    if (enable) prepareChime();
+  };
+  byId('agenda-alert-preview').onclick = async () => {
+    await prepareChime();
+    if (!playChime(soundSelect.value)) {
+      status.textContent = 'La agenda no ha podido reproducir el sonido de prueba.';
+    }
+  };
+
+  function prepareChime() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audio ||= new Audio();
+      if (audio.state !== 'running') return audio.resume().catch(() => {});
+    } catch {
+      // macOS can still play its notification sound when audio is unavailable.
+    }
+  }
+
+  function playChime(sound) {
+    if (audio?.state !== 'running') return false;
+    try {
+      const now = audio.currentTime;
+      const notes = sounds[sound === true ? "campana" : sound] || sounds.campana;
+      for (const [frequency, delay, shape = "sine", duration = 0.4] of notes) {
+        const start = now + delay;
+        const tone = audio.createOscillator();
+        const volume = audio.createGain();
+        tone.frequency.value = frequency;
+        tone.type = shape;
+        volume.gain.setValueAtTime(0.001, start);
+        volume.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
+        volume.gain.exponentialRampToValueAtTime(0.001, start + duration - 0.02);
+        tone.connect(volume).connect(audio.destination);
+        tone.start(start);
+        tone.stop(start + duration);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function sendNotification(alert, silent) {
+    if (window.Notification?.permission !== 'granted') return;
+    const options = { body: alert.message, tag: alert.id, silent };
+    try {
+      const notification = new Notification('Agenda Rosa de alumnado', options);
+      notification.onclick = () => window.focus();
+    } catch {
+      const registration = await navigator.serviceWorker?.getRegistration();
+      if (!registration) throw new Error('Service worker unavailable');
+      await registration.showNotification('Agenda Rosa de alumnado', options);
+    }
+  }
+
+  function read() {
+    return JSON.parse(localStorage.getItem(key) || '[]');
+  }
+
+  function save(alerts) {
+    localStorage.setItem(key, JSON.stringify(alerts));
+  }
+
+  function render() {
+    try {
+      const alerts = read().sort((first, second) => first.when - second.when);
+      list.replaceChildren();
+      for (const alert of alerts) {
+        const row = document.createElement('li');
+        const details = document.createElement('span');
+        const time = document.createElement('time');
+        time.dateTime = new Date(alert.when).toISOString();
+        time.textContent = format.format(alert.when);
+        details.append(alert.message);
+        if (!alert.weekly) details.append(time);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Eliminar';
+        remove.setAttribute('aria-label', 'Eliminar aviso: ' + alert.message);
+        remove.onclick = () => {
+          try {
+            save(read().filter(item => item.id !== alert.id));
+            render();
+            status.textContent = 'Aviso eliminado.';
+          } catch {
+            status.textContent = 'No se ha podido eliminar el aviso.';
+          }
+        };
+        row.append(details, remove);
+        list.append(row);
+      }
+      if (!alerts.length) {
+        const empty = document.createElement('li');
+        empty.textContent = 'Todavía no tienes avisos pendientes.';
+        list.append(empty);
+      }
+    } catch {
+      status.textContent = 'La agenda no puede leer los avisos guardados en este navegador.';
+    }
+  }
+
+  function nextWeek(alert, now) {
+    const next = new Date(alert.when);
+    const clock = alert.clock;
+    do {
+      next.setDate(next.getDate() + 7);
+      next.setHours(clock.hour, clock.minute, 0, 0);
+    } while (next.getTime() <= now);
+    return next.getTime();
+  }
+
+  function showDue() {
+    let due;
+    try {
+      due = read().filter(alert => alert.when <= Date.now())
+        .sort((first, second) => first.when - second.when);
+    } catch {
+      return;
+    }
+    for (const alert of due) {
+      const occurrence = alert.id + ':' + alert.when;
+      if (sent.has(occurrence)) continue;
+      const canNotify = window.Notification?.permission === 'granted';
+      const played = Boolean(alert.sound) && playChime(alert.sound);
+      if (!played && !canNotify) continue;
+      sent.add(occurrence);
+      sendNotification(alert, played || alert.sound === false).catch(() => {
+        status.textContent = 'El Mac no pudo mostrar la notificación. El aviso está disponible en la agenda.';
+      });
+    }
+    if (popup.open || !due.length) return;
+    const [first] = due;
+    if (first.weekly) {
+      try {
+        const next = nextWeek(first, Date.now());
+        save(read().map(alert => alert.id === first.id && alert.when === first.when
+          ? { ...alert, when: next } : alert));
+        sent.delete(first.id + ':' + first.when);
+        if (editor.open) render();
+      } catch {
+        status.textContent = 'No se ha podido guardar la siguiente repetición.';
+        return;
+      }
+    }
+    current = first;
+    byId('agenda-alert-message').textContent = first.message;
+    const time = byId('agenda-alert-time');
+    time.dateTime = new Date(first.when).toISOString();
+    time.textContent = format.format(first.when);
+    const link = byId('agenda-alert-link');
+    link.hidden = !first.url;
+    if (first.url) link.href = first.url;
+    else link.removeAttribute('href');
+    popup.showModal();
+  }
+
+  document.addEventListener('pointerdown', prepareChime, { once: true, capture: true });
+  document.addEventListener('keydown', prepareChime, { once: true, capture: true });
+  byId('agenda-alerts-toggle').onclick = () => {
+    prepareChime();
+    status.textContent = '';
+    render();
+    editor.showModal();
+  };
+  byId('agenda-alert-close').onclick = () => editor.close();
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = data.get('mensaje').trim();
+    const moment = new Date(data.get('dia') + 'T' + data.get('hora'));
+    const when = moment.getTime();
+    const weekly = data.get('repeticion') === 'semanal';
+    const address = data.get('enlace').trim();
+    let url;
+    if (address) {
+      try {
+        url = new URL(address);
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error();
+      } catch {
+        status.textContent = 'Introduce un enlace web que empiece por https:// o http://.';
+        return;
+      }
+    }
+    if (!message || !Number.isFinite(when) || when <= Date.now()) {
+      status.textContent = 'Escribe un mensaje y elige una fecha y hora futuras.';
+      return;
+    }
+    try {
+      const sound = data.get('sonido') || false;
+      if (sound) prepareChime();
+      const alert = { id: crypto.randomUUID(), message, when, sound };
+      if (url) alert.url = url.href;
+      if (weekly) {
+        alert.weekly = true;
+        const [hour, minute] = data.get('hora').split(':').map(Number);
+        alert.clock = { hour, minute };
+      }
+      save([...read(), alert]);
+      form.reset();
+      setSoundEnabled(false);
+      render();
+      status.textContent = 'Aviso guardado.';
+      if(window.Notification?.permission==='default'){
+        Notification.requestPermission().catch(()=>{});
+      }
+    } catch {
+      status.textContent = 'No se ha podido guardar el aviso en este navegador.';
+    }
+  });
+  popup.addEventListener('cancel', event => event.preventDefault());
+  popup.addEventListener('close', () => {
+    try {
+      if (!current.weekly) {
+        save(read().filter(alert => alert.id !== current.id));
+        sent.delete(current.id + ':' + current.when);
+      }
+    } catch {
+      render();
+      status.textContent = 'El aviso sigue pendiente porque la agenda no ha podido actualizarlo.';
+      if (!editor.open) editor.showModal();
+      return;
+    }
+    if (editor.open) render();
+    showDue();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== key) return;
+    if (editor.open) render();
+    showDue();
+  });
+  document.addEventListener('visibilitychange', showDue);
+  window.addEventListener('focus', showDue);
+  setInterval(showDue, 1000);
+  showDue();
+})();
+</script></body></html>
