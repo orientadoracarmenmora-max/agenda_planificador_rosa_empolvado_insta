@@ -611,7 +611,7 @@ window.agendaStickerFolders=(()=>{
   font-size:12px !important;
 }
 </style>
-</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar">Calendario mensual</button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner">Planificador semanal</button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary">Mi día</button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things">Mis cosas</button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Fuente" title="Fuente">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="agenda-alerts-toggle" type="button" aria-label="Avisos" title="Avisos" aria-haspopup="dialog" aria-controls="agenda-alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><details id="school-days-settings">
+</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h2m4 0h2"/></svg><span>Calendario mensual</span></button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11m6-11v11"/></svg><span>Planificador semanal</span></button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M9 3v18M12 8h5m-5 5h5"/></svg><span>Mi día</span></button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 14h8"/> </svg><span>Mis cosas</span></button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Fuente" title="Fuente">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="agenda-alerts-toggle" type="button" aria-label="Avisos" title="Avisos" aria-haspopup="dialog" aria-controls="agenda-alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><details id="school-days-settings">
   <summary aria-label="Días lectivos y no lectivos" title="Días lectivos y no lectivos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 8h2m4 0h2"/></svg></summary>
   <form>
     <label>Fecha <input type="date" required></label>
@@ -4578,7 +4578,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 #planner .weekly-public-file-actions,#planner .weekly-public-status:empty,#student-week-tasks[hidden],#student-week-reminders[hidden]{display:none!important}
 #planner .planner-workspace:has(#student-week-tasks[hidden]) #weekly-schedule{width:100%!important;flex:1 1 100%!important;grid-column:1/-1!important}
 #planner .weekly-public-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-#planner .weekly-public-heading h3{margin:0;font:700 clamp(22px,3vw,34px)/1.2 "Josefin Sans",Nunito,sans-serif}
+#planner .weekly-public-heading h3{margin:0;font:700 clamp(19px,2.5vw,27px)/1.2 "Josefin Sans",Nunito,sans-serif!important}
 #planner .weekly-public-date{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #c8abae;border-radius:10px;background:#f2e7e9;color:#654740}
 #planner .weekly-public-date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #planner .weekly-public-date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
@@ -4964,4 +4964,29 @@ document.addEventListener('click',event=>{
   setInterval(showDue, 1000);
   showDue();
 })();
-</script></body></html>
+</script><style>@media screen{
+#planner #app #weekly-schedule .day-band .band-title{font-family:"Josefin Sans",Nunito,sans-serif!important;font-size:clamp(17px,2vw,21px)!important;font-weight:700!important;line-height:1.2!important}
+}</style><style>@media screen{
+body{background:#f5f3f2!important;color:#49342e}
+body > nav.switcher[role="tablist"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;padding:8px 15px!important;background:#f5f3f2!important;border-bottom:1px solid #e6d9d7!important}
+body > nav.switcher[role="tablist"] > button[role="tab"]{gap:8px;min-height:40px!important;padding:8px 12px!important;border-radius:13px!important;border:1px solid #e3cdcf!important;background:#fffaf9!important;color:#754e48!important}
+body > nav.switcher[role="tablist"] > button[role="tab"][aria-selected="true"]{background:#855261!important;border-color:#855261!important;color:#fff!important;box-shadow:0 3px 10px #85526120}
+body > nav.switcher[role="tablist"] svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body > .agenda-toolbar{min-height:45px;padding:4px 12px;background:#fefbfc;border-color:#e6d9d7;gap:8px}
+.agenda-toolbar :is(#agenda-alerts-toggle,#diary-search-toggle,#school-days-settings>summary,#agenda-general-font-menu>summary,#agenda-accessible-reader .agenda-voice-btn,#agenda-accessible-reader .agenda-voice-settings>summary,.top-resource-actions button:not(#agenda-install)){box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 36px;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:0!important;color:#654740;border-color:#dfced0}
+.agenda-toolbar #agenda-alerts-toggle{border-radius:50%!important;background:#efdcdf}
+.agenda-toolbar svg{width:18px!important;height:18px!important;flex:none}
+#planner #weekly-schedule,#planner #student-week-tasks,#planner #student-week-reminders{border-color:#e5d6d5!important}
+#planner #weekly-schedule{border-radius:25px!important;background:#fff!important}
+#planner .weekly-public-actions .action{min-height:36px!important;padding:5px 9px!important;border:1px solid #dfc9cc!important;border-radius:10px!important;background:#fffcfb;color:#754e48;font:700 13px/1 Nunito,Arial,sans-serif}
+#planner .weekly-public-actions .action[aria-expanded=true]{background:#ead0d7}
+#planner .weekly-public-navigation :is(button,.weekly-public-date){min-height:40px!important;min-width:40px!important;border-radius:10px!important;border:1px solid #c8abae!important;background:#f2e7e9!important;color:#654740!important}
+#planner .weekly-public-navigation button{font-weight:800}
+#planner .weekly-public-navigation button[aria-label]{font-size:23px!important;padding:0!important}
+#planner #weekly-schedule .day-band .band-title{background:#f4eaec!important;color:#825c55!important}
+#planner #app #weekly-schedule .day-band .calendar-head{background:#f7e9ec!important;color:#49342e!important;border-color:#e5d6d5!important}
+#planner #app #weekly-schedule .day-band .calendar-head.is-today{background:#ead0d7!important;box-shadow:inset 0 0 0 2px #865060}
+#planner #app #weekly-schedule .day-band .calendar-head.school-holiday:not(.is-today){background:#f8f2f4!important}
+@media(max-width:750px){body > nav.switcher[role="tablist"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:6px 10px!important;gap:6px!important}}
+@media(max-width:480px){body > .agenda-toolbar{flex-wrap:wrap;padding-inline:6px}.agenda-toolbar .top-resource-actions{margin-left:auto}}
+}</style></body></html>
