@@ -1288,7 +1288,7 @@ const overlay=document.getElementById('event-overlay');if(overlay){const place=(
 <div class="app">
 
 <div class="body">
-<div class="day-paper"><div class="heading"><div><div class="eyebrow">CAJA DE HERRAMIENTAS · 03</div><h1 id="day-heading">Mi día</h1></div><div class="role" aria-label="Tipo de hoja"><button data-role="student" aria-pressed="false">Alumnado</button><button data-role="teacher" aria-pressed="true">Profesorado</button></div></div>
+<div class="day-paper"><div class="heading"><div><h1 id="day-heading">Mi día</h1></div><div class="role" aria-label="Tipo de hoja"><button data-role="student" aria-pressed="false">Alumnado</button><button data-role="teacher" aria-pressed="true">Profesorado</button></div></div>
 <div class="datebar"><button data-step="-1" aria-label="Día anterior">‹</button><div class="rays" aria-hidden="true"><i></i><i></i><i></i></div><div class="datepick"><label for="day-date" id="date-label">Lunes, 9 de noviembre</label><input type="date" id="day-date" value="2026-11-09" aria-label="Elegir fecha"></div><div class="rays right" aria-hidden="true"><i></i><i></i><i></i></div><button data-step="1" aria-label="Día siguiente">›</button><button id="go-today">Hoy</button></div>
 <div id="non-school-label" hidden>Día no lectivo</div><div id="day-screen">
 <div class="columns"><div class="col"><section class="sheet" id="carryover-panel" hidden><div class="sheethead"><h2>Pendientes para hoy</h2></div><div class="events" id="carryover-items"></div></section>
@@ -5114,4 +5114,11 @@ body.agenda-fuente-personalizada #panel-my-things :is(h2,h3,button,label,input,t
 #planner>.resource-wrap,#carmen-diary,#panel-my-things{zoom:var(--agenda-text-scale,1)}
 body>nav.switcher[role="tablist"]>button[role="tab"]{font-size:calc(15px * var(--agenda-text-scale,1))!important}
 }
+</style><style>
+#school-days-settings form{display:grid!important;grid-template-columns:minmax(115px,1fr) minmax(100px,1fr) auto;align-items:end;gap:10px;padding:12px!important;max-width:calc(100vw - 24px)}
+#school-days-settings form label{display:grid;align-content:end;gap:6px;min-width:0;margin:0!important;line-height:1.2}
+#school-days-settings form :is(input,select,button){box-sizing:border-box!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:6px 9px!important;line-height:1.2!important}
+#school-days-settings form :is(input,select){width:100%!important;min-width:0}
+#school-days-settings form output{grid-column:1/-1}
+@media(max-width:390px){#school-days-settings form{grid-template-columns:repeat(2,minmax(0,1fr))}#school-days-settings form>button{grid-column:1/-1}}
 </style></body></html>
