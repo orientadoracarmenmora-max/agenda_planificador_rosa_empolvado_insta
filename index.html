@@ -4649,7 +4649,12 @@ document.addEventListener('click',event=>{
 #agenda-alert-sound-options label{flex:1;min-width:130px}
 #agenda-alerts :is(input,select,button){box-sizing:border-box;min-height:44px}
 #agenda-alerts select{appearance:none;width:100%;height:44px;padding:0 34px 0 12px;font:inherit;color:inherit;border:1px solid #ad888b;border-radius:10px;background:linear-gradient(45deg,transparent 50%,#574740 50%) right 17px center/6px 6px no-repeat,linear-gradient(135deg,#574740 50%,transparent 50%) right 11px center/6px 6px no-repeat,#fffafa}
-#agenda-alerts :is(#agenda-alert-sound-toggle,#agenda-alert-preview){height:44px;margin:0}
+#agenda-alerts .alert-sound-row{align-items:flex-end}
+#agenda-alerts #agenda-alert-sound-options:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;min-width:0}
+#agenda-alerts #agenda-alert-sound-options label{min-width:0}
+#agenda-alerts :is(#agenda-alert-sound-toggle,#agenda-alert-preview,.alert-sound-row select,.alert-actions button){box-sizing:border-box;height:44px;min-height:44px;margin:0;line-height:1.15}
+#agenda-alerts :is(#agenda-alert-preview,.alert-actions button){display:inline-flex;align-items:center;justify-content:center;padding-block:0}
+#agenda-alerts #agenda-alert-preview{white-space:nowrap}
 #agenda-alerts ul{margin:0;padding:0;list-style:none}
 #agenda-alerts li{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:8px 0}
 #agenda-alerts li+li{border-top:1px solid #dfc8cb}
@@ -4657,7 +4662,6 @@ document.addEventListener('click',event=>{
 #agenda-alerts time{display:block;margin-top:4px;font-size:.9em}
 #agenda-alert-popup p{font-size:22px}
 #agenda-alert-popup time{display:block;margin-bottom:16px}
-#agenda-alert-link:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:8px 12px;border:1px solid #ad888b;border-radius:10px;background:#efdcdf;color:inherit;font-weight:700}
 </style>
 <dialog id="agenda-alerts" aria-labelledby="agenda-alerts-title">
   <h2 id="agenda-alerts-title">Avisos</h2><p>Mantén la agenda abierta para que pueda avisarte a la hora indicada.</p>
@@ -4666,7 +4670,6 @@ document.addEventListener('click',event=>{
     <label for="agenda-alert-date">Día<input id="agenda-alert-date" name="dia" type="date" required></label>
     <label for="agenda-alert-hour">Hora<input id="agenda-alert-hour" name="hora" type="time" required></label>
     <label>Repetición<select name="repeticion"><option value="una">Una vez</option><option value="semanal">Cada semana</option></select></label>
-    <label>Enlace web (opcional)<input name="enlace" type="url" placeholder="https://…" maxlength="2048"></label>
     <div class="alert-sound-row">
       <button type="button" id="agenda-alert-sound-toggle" aria-label="Sonido del aviso" aria-pressed="false" aria-controls="agenda-alert-sound-options" title="Elegir sonido del aviso">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><path class="bell-mute" d="m3 3 18 18"/></svg>
@@ -4688,7 +4691,6 @@ document.addEventListener('click',event=>{
   <h2 id="agenda-alert-popup-title">Tu agenda te recuerda</h2>
   <p id="agenda-alert-message"></p>
   <time id="agenda-alert-time"></time>
-  <a id="agenda-alert-link" target="_blank" rel="noopener noreferrer" hidden>Abrir enlace</a>
   <form method="dialog"><button>Entendido</button></form>
 </dialog>
 <script>
@@ -4879,10 +4881,6 @@ document.addEventListener('click',event=>{
     const time = byId('agenda-alert-time');
     time.dateTime = new Date(first.when).toISOString();
     time.textContent = format.format(first.when);
-    const link = byId('agenda-alert-link');
-    link.hidden = !first.url;
-    if (first.url) link.href = first.url;
-    else link.removeAttribute('href');
     popup.showModal();
   }
 
@@ -4902,17 +4900,6 @@ document.addEventListener('click',event=>{
     const moment = new Date(data.get('dia') + 'T' + data.get('hora'));
     const when = moment.getTime();
     const weekly = data.get('repeticion') === 'semanal';
-    const address = data.get('enlace').trim();
-    let url;
-    if (address) {
-      try {
-        url = new URL(address);
-        if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error();
-      } catch {
-        status.textContent = 'Introduce un enlace web que empiece por https:// o http://.';
-        return;
-      }
-    }
     if (!message || !Number.isFinite(when) || when <= Date.now()) {
       status.textContent = 'Escribe un mensaje y elige una fecha y hora futuras.';
       return;
@@ -4921,7 +4908,6 @@ document.addEventListener('click',event=>{
       const sound = data.get('sonido') || false;
       if (sound) prepareChime();
       const alert = { id: crypto.randomUUID(), message, when, sound };
-      if (url) alert.url = url.href;
       if (weekly) {
         alert.weekly = true;
         const [hour, minute] = data.get('hora').split(':').map(Number);
