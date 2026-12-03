@@ -676,23 +676,23 @@ window.addEventListener(&#x27;message&#x27;,receive);
 const overlay=document.getElementById(&#x27;event-overlay&#x27;);if(overlay){const place=()=&gt;{if(overlay.hidden)return;const form=document.getElementById(&#x27;event-form&#x27;);overlay.style.alignItems=&#x27;flex-start&#x27;;let top=8,bottom=innerHeight;try{const r=frameElement.getBoundingClientRect();top=Math.max(8,80-r.top);bottom=Math.min(innerHeight,parent.innerHeight-r.top-8)}catch{top=Math.max(8,scrollY+80);bottom=top+480}form.style.marginTop=Math.max(top,top+(bottom-top-form.offsetHeight)/2)+&#x27;px&#x27;};new MutationObserver(place).observe(overlay,{attributes:true,attributeFilter:[&#x27;hidden&#x27;]});window.addEventListener(&#x27;resize&#x27;,place)}
 })();
 &lt;/script&gt;&lt;script&gt;(()=&gt;{let last=0;function report(){const el=document.querySelector(&#x27;.calendar-resource&#x27;)||document.getElementById(&#x27;app&#x27;);if(!el)return;const h=Math.ceil(el.getBoundingClientRect().height)+(document.querySelector(&#x27;.top-resource-actions&#x27;)?.offsetHeight||0)+30;if(h&gt;100&amp;&amp;Math.abs(h-last)&gt;3){last=h;parent.postMessage({type:&#x27;resource-height&#x27;,height:h},&#x27;*&#x27;)}}addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===parent&amp;&amp;e.data?.type===&#x27;resource-shown&#x27;){dispatchEvent(new Event(&#x27;resize&#x27;));setTimeout(report,100)}});new ResizeObserver(report).observe(document.body);setInterval(report,1000);report()})();(()=&gt;{let last=&#x27;&#x27;;function sync(force=false){if(!window.calendarStore)return;calendarStore.save();const months=calendarStore.snapshot();try{for(let i=0;i&lt;localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(&#x27;carmen-recursos-conectados-v3-&#x27;)){try{months[k]=JSON.parse(localStorage.getItem(k))}catch{}}}}catch{}const message={type:&#x27;calendar-deadlines&#x27;,months};const json=JSON.stringify(message);if(force||json!==last){last=json;parent.postMessage(message,&#x27;*&#x27;)}}addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===parent&amp;&amp;e.data?.type===&#x27;request-calendar-state&#x27;)sync(true)});document.addEventListener(&#x27;input&#x27;,()=&gt;setTimeout(()=&gt;sync(),30));document.addEventListener(&#x27;change&#x27;,()=&gt;setTimeout(()=&gt;sync(),100));setInterval(()=&gt;sync(),1000);sync(true)})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div id="panel-planner" role="tabpanel" hidden><div id="planner" aria-label="Planificador semanal"><p id="load-error" hidden>No se ha podido cargar el planificador.</p><div id="app" v-cloak class="resource-wrap"><section  key="schedule" aria-labelledby="schedule-title">
-      <span data-template-id="schedule-tag" class="canva-tag pill">RECURSOS · PLANIFICACIÓN SEMANAL</span>
-      <h2 tabindex="-1" id="schedule-title" data-template-id="schedule-title" class="canva-text mb-3 mt-4 font-bold">Organiza tu semana</h2>
+<div class="weekly-header"><div class="weekly-header-title">      <span data-template-id="schedule-tag" class="canva-tag pill">RECURSOS · PLANIFICACIÓN SEMANAL</span>
+      <h2 tabindex="-1" id="schedule-title" data-template-id="schedule-title" class="canva-text mb-3 mt-4 font-bold">Organiza tu semana</h2></div>
       
-<div class="resource-bar"><div><label for="week-start">Semana que empieza el lunes</label><input class="field" id="week-start" type="date" v-model="weekStart" @change="normalizeWeek"></div><div class="resource-actions"><button class="action secondary" type="button" @click="goToCurrentWeek">Ir a hoy</button><button class="action secondary" @click="savePlanner">Guardar planificación ↓</button><button class="action secondary" @click="openPlanner">Cargar planificación ↑</button><button class="action secondary" @click="printSchedule">Guardar PDF ↓</button><button class="action secondary" @click="printPlanner">Imprimir</button></div></div><p role="status" class="quiet">{{resourceMessage}}</p><details class="monthly-agenda" open><summary>Recordatorios de esta semana ({{monthlyAgenda.length}})</summary><p v-if="!monthlyAgenda.length">No hay recordatorios del calendario para esta semana. Puedes cambiar la semana o añadirlos en el calendario mensual.</p><div v-for="event in monthlyAgenda" :key="event.date" class="agenda-item"><strong>{{event.label}}</strong><div v-if="event.kind === 'exam'" class="exam-reminder" :key="event.date">
+<div class="resource-bar"><div><label for="week-start">Semana que empieza el lunes</label><div class="weekly-date-actions"><input class="field" id="week-start" type="date" v-model="weekStart" @change="normalizeWeek"><button class="action secondary" type="button" @click="goToCurrentWeek">Ir a hoy</button></div></div><div class="resource-actions"><button class="action secondary" @click="savePlanner">Guardar planificación ↓</button><button class="action secondary" @click="openPlanner">Cargar planificación ↑</button><button class="action secondary" @click="printSchedule">Guardar PDF ↓</button><button class="action secondary" @click="printPlanner">Imprimir</button></div></div><details class="monthly-agenda" open><summary>Recordatorios de esta semana ({{monthlyAgenda.length}})</summary><p v-if="!monthlyAgenda.length">No hay recordatorios del calendario para esta semana. Puedes cambiar la semana o añadirlos en el calendario mensual.</p><div v-for="event in monthlyAgenda" :key="event.date" class="agenda-item"><strong>{{event.label}}</strong><div v-if="event.kind === 'exam'" class="exam-reminder" :key="event.date">
 <span class="exam-arrow" aria-hidden="true">→</span>
 <span class="exam-oval">{{event.text}}</span>
 <span class="exam-arrow" aria-hidden="true">←</span>
 </div><div v-else class="weekly-reminder" :class="'weekly-reminder-' + event.kind">
 <span class="weekly-reminder-label"><span v-if="event.kind === 'important'" aria-hidden="true">★ </span>{{event.tag}}</span>
 <span v-if="event.detail" class="weekly-reminder-text">{{event.detail}}</span>
-</div><button v-if="event.kind !== 'important'" class="action secondary linked-prepare" type="button" @click="prepareCalendarEvent(event)">Planificar preparación</button></div><p>Aquí aparecen los exámenes, los trabajos, las lecturas y los avisos importantes del calendario.</p></details><div class="planner-workspace">
+</div><button v-if="event.kind !== 'important'" class="action secondary linked-prepare" type="button" @click="prepareCalendarEvent(event)">Planificar preparación</button></div><p>Aquí aparecen los exámenes, los trabajos, las lecturas y los avisos importantes del calendario.</p></details><p role="status" class="quiet">{{resourceMessage}}</p></div><div class="planner-workspace">
 <div data-template-id="day-editor-panel" class="panel p-5 md:p-6">
 <h3 class="mb-4">ORGANIZA CADA DÍA</h3>
 <label for="schedule-day" class="block font-semibold mb-2">Día</label><select id="schedule-day" v-model="selectedDay" class="field mb-4"><option v-for="day in days" :key="day">{{day}}</option></select>
 <form id="task-entry-form" @submit.prevent="addTask" class="grid gap-3 mt-4"><label for="task-name" class="font-semibold">Asignatura o tarea</label><input placeholder="Ej. Preparar el apartado 2 de Historia" id="task-name" v-model="taskDraft.name" required class="field" maxlength="60" placeholder=""><label class="flex items-center gap-2 mt-2"><input type="checkbox" v-model="taskDraft.repeatWeekly"> Repetir cada semana</label><div class="grid gap-3 md:grid-cols-2"><div><label for="task-start" class="block font-semibold">Hora de inicio</label><div class="time-control"><input id="task-start" :value="taskDraft.startTime || nextTaskStart" @input="taskDraft.startTime=$event.target.value;taskTimeError=''" type="time" required class="field"><button type="button" class="open-clock" data-clock-target="task-start" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div><div><label for="task-end" class="block font-semibold">Hora de finalización</label><div class="time-control"><input id="task-end" :value="taskEndTime" @input="setTaskEnd($event.target.value)" type="time" required class="field"><button type="button" class="open-clock" data-clock-target="task-end" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div></div><p class="quiet">Duración: {{formatDuration(taskDraft.minutes)}}.</p><p v-if="taskTimeError" class="info" role="alert">{{taskTimeError}}</p><div class="difficulty-label"><label for="task-difficulty" class="block font-semibold">Dificultad</label><details class="difficulty-help"><summary aria-label="Consejo sobre el orden de las tareas"><span aria-hidden="true">+</span></summary><p>Empieza por las tareas de dificultad media, sigue con las difíciles y termina con las fáciles.</p></details></div><select id="task-difficulty" v-model="taskDraft.difficulty" class="field"><option value="facil">Fácil</option><option value="media">Media</option><option value="alta">Alta</option></select><button v-if="editingTaskId" class="action secondary" type="button" @click="editingTaskId=null;taskDraft.repeatWeekly=false;taskDraft.name='';taskDraft.startTime='';taskTimeError='';includeBreak=false">CANCELAR EDICIÓN</button></form>
 <div class="study-card p-4 mt-4 planner-break-card"><label for="break-minutes" class="font-semibold">Descanso después de la actividad (minutos)</label><div class="planner-break-fields mt-2"><div class="break-duration-control"><input id="break-minutes" v-model.number="breakDraft" type="number" min="5" max="60" step="1" class="field" style="width:110px"><button type="button" class="open-clock" data-clock-target="break-minutes" aria-label="Elegir minutos de descanso">Elegir ↕</button></div><strong role="status">{{breakPreviewText}}</strong></div><button class="action mint-action mt-3" type="button" :aria-pressed="includeBreak" @click="includeBreak=!includeBreak">{{includeBreak ? 'QUITAR DESCANSO' : 'INCLUIR DESCANSO'}}</button><p v-if="includeBreak &amp;&amp; taskDraft.name.trim()" class="quiet mt-2">Se añadirá después de la tarea al incorporarla al horario.</p></div><div class="mt-3"><button class="action primary" type="submit" form="task-entry-form">{{includeBreak ? (editingTaskId ? 'ACTUALIZAR TAREA Y DESCANSO' : 'AÑADIR TAREA Y DESCANSO') : (editingTaskId ? 'ACTUALIZAR TAREA' : 'AÑADIR AL HORARIO')}}</button></div>
-<form @submit.prevent="addUnavailable" class="study-card p-4 mt-4 unavailable-form"><h3>Actividades fijas</h3><label for="unavailable-name" class="block font-semibold mt-3">Actividad</label><input placeholder="Ej. Entrenamiento o música" id="unavailable-name" v-model="unavailableDraft.name" required maxlength="60" class="field" placeholder=""><label class="flex items-center gap-2 mt-2"><input type="checkbox" v-model="unavailableDraft.repeatWeekly"> Repetir cada semana</label><div class="grid gap-3 md:grid-cols-2 mt-3"><div><label for="unavailable-start" class="block">Desde</label><div class="time-control"><input id="unavailable-start" v-model="unavailableDraft.start" required type="time" class="field"><button type="button" class="open-clock" data-clock-target="unavailable-start" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div><div><label for="unavailable-end" class="block">Hasta</label><div class="time-control"><input id="unavailable-end" v-model="unavailableDraft.end" required type="time" class="field"><button type="button" class="open-clock" data-clock-target="unavailable-end" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div></div><button class="action secondary mt-3 unavailable-submit" type="submit">AÑADIR TIEMPO NO DISPONIBLE</button><p v-if="unavailableError" class="info mt-3" role="alert">{{unavailableError}}</p><p class="quiet mt-3">Estas franjas aparecen en gris y no cuentan como estudio.</p></form><div class="reorganize-bar print-hide"><button v-if="!reorganizing" class="action secondary" type="button" @click="startReorganize">Reorganizar horario</button><template v-else><strong>Reorganizando el horario</strong><p>Puedes resolver las coincidencias en el modo de reorganización. Confirma los cambios al terminar.</p><div class="reorganize-actions"><button class="action primary" type="button" @click="confirmReorganize">Confirmar cambios</button><button class="action secondary" type="button" @click="cancelReorganize">Cancelar cambios</button></div></template><p v-if="reorganizeMessage" role="status">{{reorganizeMessage}}</p><ul v-if="reorganizing &amp;&amp; reorganizeConflicts.length" class="conflict-summary" role="status"><li v-for="issue in reorganizeConflicts" :key="issue">{{issue}}</li></ul></div><h3 class="mt-5 mb-3">Lo previsto para esta semana</h3>
+<form @submit.prevent="addUnavailable" class="study-card p-4 mt-4 unavailable-form"><h3>Ocupado</h3><label for="unavailable-name" class="block font-semibold mt-3">Actividad</label><input placeholder="Ej. Entrenamiento o música" id="unavailable-name" v-model="unavailableDraft.name" required maxlength="60" class="field" placeholder=""><label class="flex items-center gap-2 mt-2"><input type="checkbox" v-model="unavailableDraft.repeatWeekly"> Repetir cada semana</label><div class="grid gap-3 md:grid-cols-2 mt-3"><div><label for="unavailable-start" class="block">Desde</label><div class="time-control"><input id="unavailable-start" v-model="unavailableDraft.start" required type="time" class="field"><button type="button" class="open-clock" data-clock-target="unavailable-start" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div><div><label for="unavailable-end" class="block">Hasta</label><div class="time-control"><input id="unavailable-end" v-model="unavailableDraft.end" required type="time" class="field"><button type="button" class="open-clock" data-clock-target="unavailable-end" aria-label="Elegir hora y minutos">Elegir ↕</button></div></div></div><button class="action secondary mt-3 unavailable-submit" type="submit">AÑADIR TIEMPO NO DISPONIBLE</button><p v-if="unavailableError" class="info mt-3" role="alert">{{unavailableError}}</p><p class="quiet mt-3">Estas franjas aparecen en gris y no cuentan como estudio.</p></form><div class="reorganize-bar print-hide"><button v-if="!reorganizing" class="action secondary" type="button" @click="startReorganize">Reorganizar horario</button><template v-else><strong>Reorganizando el horario</strong><p>Puedes resolver las coincidencias en el modo de reorganización. Confirma los cambios al terminar.</p><div class="reorganize-actions"><button class="action primary" type="button" @click="confirmReorganize">Confirmar cambios</button><button class="action secondary" type="button" @click="cancelReorganize">Cancelar cambios</button></div></template><p v-if="reorganizeMessage" role="status">{{reorganizeMessage}}</p><ul v-if="reorganizing &amp;&amp; reorganizeConflicts.length" class="conflict-summary" role="status"><li v-for="issue in reorganizeConflicts" :key="issue">{{issue}}</li></ul></div><h3 class="mt-5 mb-3">Lo previsto para esta semana</h3>
 <p v-if="entryTimeError" class="info mt-3" role="alert">{{entryTimeError}}</p>
 <p v-if="!weeklyTaskGroups.length" class="quiet">No hay tareas previstas esta semana.</p>
 <section v-for="group in weeklyTaskGroups" :key="group.day" class="mt-3">
@@ -731,7 +731,11 @@ const overlay=document.getElementById(&#x27;event-overlay&#x27;);if(overlay){con
 <p v-if="editingDayEntry.error" class="info" role="alert">{{editingDayEntry.error}}</p>
 <div class="weekly-edit"><button class="action primary" type="submit">Guardar cambios</button><button class="action secondary" type="button" @click="editingDayEntry=null">Cancelar</button></div>
 </form></li></ul></section>
-</div></section><div class="print-hide mt-5"><h3>¿Crees que podrás cumplir este horario?</h3><div class="grid gap-3 md:grid-cols-3 mt-3"><button v-for="choice in reflections" :key="choice" class="action secondary" type="button" :aria-pressed="scheduleReflection===choice" @click="scheduleReflection=choice">{{choice}}</button></div><p v-if="scheduleAdvice" class="info mt-3" role="status">{{scheduleAdvice}}</p></div><div class="flex flex-wrap gap-3 mt-4 print-hide"><button class="action primary" type="button" @click="printSchedule">Guardar PDF ↓</button></div></div>
+</div></section><div class="print-hide mt-5"><h3>¿Crees que podrás cumplir este horario?</h3><div class="grid gap-3 md:grid-cols-3 mt-3"><button v-for="choice in reflections" :key="choice" class="action secondary" type="button" :aria-pressed="scheduleReflection===choice" @click="scheduleReflection=choice">{{choice}}</button></div><p v-if="scheduleAdvice" class="info mt-3" role="status">{{scheduleAdvice}}</p></div><div class="flex flex-wrap gap-3 mt-4 print-hide"><button class="action primary" type="button" @click="printSchedule">Guardar PDF ↓</button></div><div class="weekly-zoom print-hide" role="group" aria-label="Tamaño del horario semanal">
+  <button type="button" class="action secondary" data-weekly-zoom="-1" aria-label="Reducir" title="Reducir">−</button>
+  <button type="button" class="action secondary" id="weekly-zoom-level" aria-label="100 %. Volver al tamaño original" title="Volver al 100 %">100 %</button>
+  <button type="button" class="action secondary" data-weekly-zoom="1" aria-label="Ampliar" title="Ampliar">+</button>
+</div></div>
 </div>
      </section>
      <footer class="resource-signature">#orientadoracarmenmora</footer></div><script>
@@ -4440,4 +4444,111 @@ nav.switcher{background:#fcf7f8!important;border-bottom:1px solid #e8dadd}
 .calendar-head.is-today{background:#ebd0da!important;color:#493630!important}
 #carmen-diary .sheet{border-color:#eadcdf!important}
 </style>
+<style>
+@media screen {
+  #planner .weekly-zoom {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  #planner .weekly-zoom button {
+    display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;
+    padding:0;border-radius:50%;font-size:23px!important;line-height:1;
+  }
+  #planner .weekly-zoom #weekly-zoom-level {
+    width:52px;height:52px;font-size:14px!important;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  #planner .weekly-zoom button:disabled {opacity:.55;cursor:default}
+  #planner #weekly-schedule[data-zoomed] .calendar-scroll {overflow-x:auto!important}
+  #planner #weekly-schedule[data-zoomed] .calendar-grid {
+    zoom:var(--weekly-zoom);
+    width:var(--weekly-grid-width);
+  }
+  #planner #weekly-schedule[data-zoomed] .calendar-scroll:focus-visible {
+    outline:2px solid #86516b;
+    outline-offset:2px;
+  }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const schedule=document.getElementById('weekly-schedule');
+  const controls=[...schedule.querySelectorAll('[data-weekly-zoom]')];
+  const reset=document.getElementById('weekly-zoom-level');
+  const levels=[80,90,100,115,130,150,175,200];
+  const defaultIndex=levels.indexOf(100);
+  let index=defaultIndex;
+
+  function measure(){
+    for(const region of schedule.querySelectorAll('.calendar-scroll')){
+      region.style.setProperty('--weekly-grid-width',region.clientWidth+'px');
+      if(levels[index]>100){
+        region.tabIndex=0;
+        region.setAttribute('role','region');
+        region.setAttribute('aria-label',region.closest('.day-band')?.querySelector('.band-title')?.textContent || 'Horario semanal');
+      }else{
+        region.removeAttribute('tabindex');
+        region.removeAttribute('role');
+        region.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  function update(){
+    const zoom=levels[index];
+    schedule.style.setProperty('--weekly-zoom',zoom/100);
+    schedule.toggleAttribute('data-zoomed',zoom!==100);
+    reset.textContent=zoom+' %';
+    reset.setAttribute('aria-label',zoom+' %. Volver al tamaño original');
+    controls[0].disabled=index===0;
+    controls[1].disabled=index===levels.length-1;
+    measure();
+  }
+
+  for(const button of controls)button.addEventListener('click',()=>{
+    index+=Number(button.dataset.weeklyZoom);
+    update();
+  });
+  reset.addEventListener('click',()=>{
+    index=defaultIndex;
+    update();
+  });
+  let gestureStart=null;
+  schedule.addEventListener('gesturestart',event=>{
+    if(!event.target.closest('.calendar-scroll'))return;
+    event.preventDefault();
+    gestureStart=levels[index];
+  },{passive:false});
+  schedule.addEventListener('gesturechange',event=>{
+    if(gestureStart===null)return;
+    event.preventDefault();
+    const target=gestureStart*event.scale;
+    const closest=levels.reduce((best,level,i)=>
+      Math.abs(level-target)<Math.abs(levels[best]-target)?i:best,0);
+    if(closest===index)return;
+    index=closest;
+    update();
+  },{passive:false});
+  schedule.addEventListener('gestureend',event=>{
+    if(gestureStart===null)return;
+    event.preventDefault();
+    gestureStart=null;
+  },{passive:false});
+  new ResizeObserver(measure).observe(schedule);
+  window.addEventListener('agenda-week-changed',()=>requestAnimationFrame(measure));
+  update();
+},{once:true});
+</script>
+
+<style>
+#planner .weekly-header{display:grid;grid-template-columns:clamp(300px,30vw,400px) minmax(0,1fr);align-items:stretch;gap:12px 18px;margin-bottom:18px}
+#planner .weekly-header-title,#planner .weekly-header>.quiet{grid-column:1/-1}
+#planner .weekly-header>.quiet:empty{display:none}
+#planner .weekly-header :is(.resource-bar,.monthly-agenda){background:#fbf4f6!important;border:1px solid #e8d7dc!important;border-radius:14px;padding:16px 20px!important;margin:0!important;min-width:0;width:100%;max-width:none}
+#planner .weekly-header .resource-bar{display:grid!important;justify-items:center;align-content:start;gap:10px;text-align:center}
+#planner .resource-bar label[for="week-start"]{display:block;margin-bottom:6px}
+#planner .resource-bar input#week-start{width:auto;max-width:100%}
+#planner .weekly-header .resource-actions{justify-content:center;flex-wrap:wrap}
+#planner .weekly-date-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#planner .weekly-date-actions button{white-space:nowrap}
+@media(max-width:819px){#planner .weekly-header{grid-template-columns:minmax(0,1fr)}}
+</style>
+
 </body></html>
