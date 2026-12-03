@@ -611,7 +611,7 @@ window.agendaStickerFolders=(()=>{
   font-size:12px !important;
 }
 </style>
-</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h2m4 0h2"/></svg><span>Calendario mensual</span></button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11m6-11v11"/></svg><span>Planificador semanal</span></button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M9 3v18M12 8h5m-5 5h5"/></svg><span>Mi día</span></button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 14h8"/> </svg><span>Mis cosas</span></button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Fuente" title="Fuente">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="agenda-alerts-toggle" type="button" aria-label="Avisos" title="Avisos" aria-haspopup="dialog" aria-controls="agenda-alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><details id="school-days-settings">
+</head><body><nav class="switcher" role="tablist" aria-label="Elige recurso"><button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h2m4 0h2"/></svg><span>Calendario mensual</span></button><button role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11m6-11v11"/></svg><span>Planificador semanal</span></button><button role="tab" id="tab-diary" aria-selected="false" aria-controls="panel-diary"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M9 3v18M12 8h5m-5 5h5"/></svg><span>Mi día</span></button><button role="tab" id="tab-my-things" aria-selected="false" aria-controls="panel-my-things"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 14h8"/> </svg><span>Mis cosas</span></button></nav><div class="agenda-toolbar" aria-label="Herramientas de la agenda"><div class="agenda-tools-left"><div id="agenda-reader-slot"></div><details id="agenda-general-font-menu" hidden><summary aria-label="Accesibilidad: fuente y tamaño del texto" title="Accesibilidad: fuente y tamaño del texto">Aa</summary><div class="font-options"></div></details><button class="diary-search-toggle" id="diary-search-toggle" type="button" aria-label="Buscar en mi agenda" title="Buscar en mi agenda" aria-controls="diary-search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="agenda-alerts-toggle" type="button" aria-label="Avisos" title="Avisos" aria-haspopup="dialog" aria-controls="agenda-alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><details id="school-days-settings">
   <summary aria-label="Días lectivos y no lectivos" title="Días lectivos y no lectivos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 8h2m4 0h2"/></svg></summary>
   <form>
     <label>Fecha <input type="date" required></label>
@@ -2752,22 +2752,52 @@ function hookCalendar(){const w=cf.contentWindow;if(!w.calendarStore)return;cons
     try{setFont(localStorage.getItem(fontKey))}catch{}
     return ()=>setFont(current);
   }
-  const calendarPanel=document.getElementById('panel-calendar');
   const generalMenu=document.getElementById('agenda-general-font-menu');
-  function updateFontMenu(){
-    generalMenu.hidden=calendarPanel.hidden;
-    if(generalMenu.hidden)generalMenu.open=false;
-  }
-  new MutationObserver(updateFontMenu).observe(calendarPanel,{attributes:true,attributeFilter:['hidden']});
+  generalMenu.hidden=false;
+  generalMenu.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      generalMenu.open=false;
+      generalMenu.querySelector('summary').focus();
+    }
+  });
+  document.querySelector('.switcher').addEventListener('click',()=>{generalMenu.open=false;});
   document.addEventListener('pointerdown',event=>{
     if(!generalMenu.contains(event.target))generalMenu.open=false;
   });
-  updateFontMenu();
   const reapplyGeneral=createFontControl({
     target:generalMenu.querySelector('.font-options'),
     id:'agenda-general-font-select',label:'Fuente',ariaLabel:'Elegir fuente general de la agenda',
     originalLabel:'Original',fontKey:'agenda-carmen-tipografia-v2',applyFont:applyGeneralFont
   });
+  const sizeControl=document.createElement('label');
+  sizeControl.className='agenda-text-size-control';
+  sizeControl.innerHTML='Tamaño del texto <select aria-label="Tamaño del texto"><option value="1">100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option><option value="1.5">150 %</option></select>';
+  generalMenu.querySelector('.font-options').append(sizeControl);
+  const sizeSelect=sizeControl.querySelector('select');
+  const sizeKey='agenda-carmen-tamano-texto-v1';
+  const calendar=document.getElementById('calendar');
+  function applySize(){
+    const size=Number(sizeSelect.value)||1;
+    document.documentElement.style.setProperty('--agenda-text-scale',String(size));
+    try{
+      const doc=calendar.contentDocument;
+      if(!doc?.head)return;
+      let style=doc.getElementById('agenda-text-size');
+      if(!style){style=doc.createElement('style');style.id='agenda-text-size';doc.head.append(style);}
+      style.textContent=size===1?'':'@media screen{.calendar-resource{zoom:'+size+'}}';
+      calendar.contentWindow.dispatchEvent(new Event('resize'));
+    }catch{}
+  }
+  try{
+    const saved=localStorage.getItem(sizeKey);
+    if([...sizeSelect.options].some(option=>option.value===saved))sizeSelect.value=saved;
+  }catch{}
+  sizeSelect.addEventListener('change',()=>{
+    applySize();
+    try{localStorage.setItem(sizeKey,sizeSelect.value)}catch{}
+  });
+  calendar.addEventListener('load',applySize);
+  applySize();
   const notebookMenu=document.createElement('details');
   notebookMenu.id='agenda-notebook-font-menu';
   notebookMenu.innerHTML='<summary aria-label="Fuente de Mi agenda" title="Fuente de Mi agenda">Aa</summary><div class="font-options"></div>';
@@ -4979,4 +5009,13 @@ body > .agenda-toolbar{min-height:45px;padding:4px 12px;background:#fefbfc;borde
 }</style><style>@media screen{#planner #app .unavailable-form > .unavailable-submit{margin-top:20px!important}}</style><style>
 body:has(#panel-my-things:not([hidden])) > .agenda-copyright{display:none!important}
 #panel-my-things .my-things-signature{margin-top:24px;text-align:left;font:700 23px/1.2 Caveat,Nunito,cursive;color:#865060}
+</style><style>
+body.agenda-fuente-personalizada #panel-my-things :is(h2,h3,button,label,input,textarea,p,strong,span,select,footer){font-family:var(--agenda-fuente)!important}
+#agenda-general-font-menu .font-options{display:grid;gap:12px;width:min(212px,calc(100vw - 32px));max-width:none;padding:12px;left:auto;right:0}
+#agenda-general-font-menu .font-control,#agenda-general-font-menu .agenda-text-size-control{display:grid;gap:5px;font:700 13px/1.2 Nunito,sans-serif}
+#agenda-general-font-menu .font-options select{box-sizing:border-box;width:100%;min-height:38px;padding:5px 8px;border:1px solid #d7c2bd;border-radius:8px;background:#fffafa;color:#654740;font:inherit}
+@media screen{
+#planner>.resource-wrap,#carmen-diary,#panel-my-things{zoom:var(--agenda-text-scale,1)}
+body>nav.switcher[role="tablist"]>button[role="tab"]{font-size:calc(15px * var(--agenda-text-scale,1))!important}
+}
 </style></body></html>
