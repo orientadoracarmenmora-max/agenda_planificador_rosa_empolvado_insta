@@ -4193,6 +4193,7 @@ window.addEventListener('pagehide',stop);updateLabel();
       <div class="my-things-actions"><button type="submit" value="cancel" formnovalidate>Cancelar</button><button type="submit" value="save">Guardar</button></div>
     </form>
   </dialog>
+  <footer class="my-things-signature">#orientadoracarmenmora</footer>
 </section>
 <style>
 .switcher:has(#tab-my-things){grid-template-columns:repeat(4,minmax(0,250px))!important}
@@ -4989,4 +4990,7 @@ body > .agenda-toolbar{min-height:45px;padding:4px 12px;background:#fefbfc;borde
 #planner #app #weekly-schedule .day-band .calendar-head.school-holiday:not(.is-today){background:#f8f2f4!important}
 @media(max-width:750px){body > nav.switcher[role="tablist"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:6px 10px!important;gap:6px!important}}
 @media(max-width:480px){body > .agenda-toolbar{flex-wrap:wrap;padding-inline:6px}.agenda-toolbar .top-resource-actions{margin-left:auto}}
-}</style><style>@media screen{#planner #app .unavailable-form > .unavailable-submit{margin-top:20px!important}}</style></body></html>
+}</style><style>@media screen{#planner #app .unavailable-form > .unavailable-submit{margin-top:20px!important}}</style><style>
+body:has(#panel-my-things:not([hidden])) > .agenda-copyright{display:none!important}
+#panel-my-things .my-things-signature{margin-top:24px;text-align:left;font:700 23px/1.2 Caveat,Nunito,cursive;color:#865060}
+</style></body></html>
